@@ -1,0 +1,16 @@
+name: Keep-Alive Ping
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Ping health endpoint
+        env:
+          PING_URL: ${{ secrets.PING_URL }}
+        run: curl -fsS --max-time 25 "$PING_URL" > /dev/null
